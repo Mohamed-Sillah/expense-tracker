@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import AddExpenseScreen from './screens/AddExpenseScreen';
 import ExpenseListScreen from './screens/ExpenseListScreen';
 import TotalsScreen from './screens/TotalsScreen';
@@ -42,32 +43,34 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
-        {activeTab === 'add' && <AddExpenseScreen onAddExpense={handleAddExpense} />}
-        {activeTab === 'list' && <ExpenseListScreen expenses={expenses} />}
-        {activeTab === 'totals' && <TotalsScreen expenses={expenses} />}
-      </View>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.content}>
+          {activeTab === 'add' && <AddExpenseScreen onAddExpense={handleAddExpense} />}
+          {activeTab === 'list' && <ExpenseListScreen expenses={expenses} />}
+          {activeTab === 'totals' && <TotalsScreen expenses={expenses} />}
+        </View>
 
-      <View style={styles.tabBar}>
-        {TABS.map((tab) => (
-          <TouchableOpacity
-            key={tab.key}
-            style={styles.tabButton}
-            onPress={() => setActiveTab(tab.key)}
-          >
-            <Text
-              style={[
-                styles.tabLabel,
-                activeTab === tab.key && styles.tabLabelActive,
-              ]}
+        <View style={styles.tabBar}>
+          {TABS.map((tab) => (
+            <TouchableOpacity
+              key={tab.key}
+              style={styles.tabButton}
+              onPress={() => setActiveTab(tab.key)}
             >
-              {tab.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-    </SafeAreaView>
+              <Text
+                style={[
+                  styles.tabLabel,
+                  activeTab === tab.key && styles.tabLabelActive,
+                ]}
+              >
+                {tab.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
