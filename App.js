@@ -36,9 +36,11 @@ export default function App() {
 
   if (!loaded) {
     return (
-      <SafeAreaView style={styles.centered}>
-        <Text>Loading...</Text>
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.centered}>
+          <Text>Loading...</Text>
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
