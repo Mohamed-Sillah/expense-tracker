@@ -26,6 +26,7 @@ export default function CategoryPicker({ selectedCategory, onSelect }) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     
     marginVertical: 8,
   },
